@@ -137,7 +137,7 @@
         <h1>Все дедлайны колледжа — в одном приложении</h1>
         <p>StudyMate собирает домашние задания, напоминает о сроках и показывает, что сделать сегодня.</p>
         <!-- СОБЫТИЕ 1: try_click -->
-        <a href="#signup" class="btn btn-primary" id="try-btn">Попробовать бесплатно</a>
+        <a href="#signup" class="btn btn-primary" id="try-btn",>Попробовать бесплатно</a>
         <div class="hero-note">Бесплатно для студентов</div>
       </div>
       <div class="phone">
@@ -217,12 +217,22 @@
       form.style.display = 'none';
       thanks.style.display = 'block';
     });
-
+    
     // АНАЛИТИКА 3: ниже — функция trackEvent и обработчики трёх событий
     function trackEvent(name) {
       if (typeof ym === 'function') ym(114854108, 'reachGoal', name); // Метрика
       console.log('Событие:', name);
     }
+
+    document.getElemntById('try-btn').addEventListener('click', () => {
+      trackEvent('try_click');
+    });
+    document.getElemntById('tg-btn').addEventListener('click', () => {
+      trackEvent('try_click');
+    });
+    document.getElemntById('email_form').addEventListener('submit', () => {
+      trackEvent('email_submit');
+    });
   </script>
 </body>
 </html>
